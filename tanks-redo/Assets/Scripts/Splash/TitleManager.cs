@@ -1,18 +1,36 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class TitleManager : MonoBehaviour
 {
-    public string NextScene = "MainMenuScene";
+    [SerializeField]
+    private string NextScene = "MainMenuScene";
 
-    public float WaitTimeSeconds = 0.5f;
+	[SerializeField]
+	private float WaitTimeSeconds = 0.5f;
+    
     private float currentWaitingTime = 0;
     private bool canTravel = false;
 
-    // Start is called before the first frame update
-    void Start()
+    InputActions inputActions; 
+
+	private void Awake()
+	{
+        inputActions = new InputActions();
+	}
+
+	private void OnEnable()
+	{
+        inputActions.Enable();
+	}
+
+	private void OnDisable()
+	{
+		inputActions.Disable();
+	}
+
+	// Start is called before the first frame update
+	void Start()
     {
     }
 
@@ -22,7 +40,7 @@ public class TitleManager : MonoBehaviour
         // Go to the next scene if Enter is pressed (keyboard or numpad)
         if (canTravel)
         {
-            if (Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter))
+            if (inputActions.Player.Enter.WasPressedThisFrame())
             {
                 SceneManager.LoadScene(NextScene);
             }
