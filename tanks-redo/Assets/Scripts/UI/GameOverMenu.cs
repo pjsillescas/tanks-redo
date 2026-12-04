@@ -1,0 +1,39 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameOverMenu : MonoBehaviour
+{
+    public void backToMenu()
+    {
+        Debug.Log("Back to menu");
+        SceneManager.LoadScene("MainMenuScene");
+    }
+
+    public void restart()
+    {
+        Debug.Log("restart");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void SetEnabled(bool isEnabled)
+    {
+        if (this.gameObject != null)
+        {
+            this.gameObject.SetActive(isEnabled);
+        }
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
