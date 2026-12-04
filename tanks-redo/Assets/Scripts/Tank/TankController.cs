@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TankController : MonoBehaviour
@@ -27,11 +25,11 @@ public class TankController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        gameManager = FindObjectOfType<GameManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
 
         if (movementControllerPrefab != null)
         {
-            controller = Instantiate<MovementController>(movementControllerPrefab);
+            controller = Instantiate(movementControllerPrefab).GetComponent<MovementController>();
 
             gameManager.RegisterController(controller);
         }

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class AIControllerSimple : MonoBehaviour
@@ -20,7 +19,7 @@ public class AIControllerSimple : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        gameManager = FindObjectOfType<GameManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
     }
 
 	private void Awake()
@@ -55,12 +54,12 @@ public class AIControllerSimple : MonoBehaviour
             // Shoot the player if detected
             if (isPlayerTarget)
             {
-                shoot();
+                Shoot();
             }
         }
     }
 
-    private void shoot()
+    private void Shoot()
 	{
         if (canShoot)
         {
