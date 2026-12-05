@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 [RequireComponent(typeof(Animator))]
 
@@ -5,6 +6,8 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class TankController : MonoBehaviour
 {
+	public static event EventHandler<TankController> OnTankDestroyed;
+
 	[SerializeField]
 	private GameObject Camera; // Game Camera
 	[SerializeField]
@@ -30,6 +33,8 @@ public class TankController : MonoBehaviour
 	private Animator animator;
 	private HealthController healthController;
 
+	private AudioSource shootAudio;
+
 	// Start is called before the first frame update
 	void Start()
 	{
@@ -45,6 +50,8 @@ public class TankController : MonoBehaviour
 		}
 
 		animator = GetComponent<Animator>();
+		shootAudio = GetComponent<AudioSource>();
+
 		UpdateAnimation();
 	}
 
@@ -77,25 +84,21 @@ public class TankController : MonoBehaviour
 			if (shoot)
 			{
 				// Shoot missile
-				GetComponent<AudioSource>().Play();
-				var rotation = this.transform.rotation;
-				GameObject missile = Instantiate(Projectile, ShootingPoint.position, rotation * Quaternion.Euler(180f, 0, 0));
+				shootAudio.Play();
+				GameObject missile = Instantiate(Projectile, ShootingPoint.position, this.transform.rotation * Quaternion.Euler(180f, 0, 0));
 				Rigidbody2D rb = missile.GetComponent<Rigidbody2D>();
 				rb.linearVelocity = MissileSpeed * this.transform.up;
 			}
 
-			if (shootSpecial)
+			if (shootSpecial && numSpecials > 0)
 			{
-				if (numSpecials > 0)
-				{
-					// Shoot special missile if owning any
-					GetComponent<AudioSource>().Play();
-					GameObject missileSpecial = Instantiate(Special, ShootingPoint.position, this.transform.rotation * Quaternion.Euler(180f, 0, 0));
-					Rigidbody2D rb = missileSpecial.GetComponent<Rigidbody2D>();
-					rb.linearVelocity = SpecialSpeed * this.transform.up;
-					numSpecials--;
-					UpdateAnimation();
-				}
+				// Shoot special missile if owning any
+				shootAudio.Play();
+				GameObject missileSpecial = Instantiate(Special, ShootingPoint.position, this.transform.rotation * Quaternion.Euler(180f, 0, 0));
+				Rigidbody2D rb = missileSpecial.GetComponent<Rigidbody2D>();
+				rb.linearVelocity = SpecialSpeed * this.transform.up;
+				numSpecials--;
+				UpdateAnimation();
 			}
 		}
 	}
@@ -110,7 +113,7 @@ public class TankController : MonoBehaviour
 	private void UpdateRotation(float horizontal, float vertical)
 	{
 		// make the sprite look to the movement direction
-		float hrotation = (horizontal == 0) ? 0 : - Mathf.Sign(horizontal);
+		float hrotation = (horizontal == 0) ? 0 : -Mathf.Sign(horizontal);
 		float vrotation = (vertical == 0) ? 0 : Mathf.Sign(vertical);
 
 		// (hrotation,vrotation) is the movement direction
@@ -125,19 +128,13 @@ public class TankController : MonoBehaviour
 
 	private void OnDestroy()
 	{
-		if (gameManager != null)
-		{
-			gameManager.AddScore(Score);
-
-			if (gameObject.tag == "Player")
-			{
-				gameManager.ShowGameOverMenu();
-			}
-		}
+		OnTankDestroyed?.Invoke(this, this);
 
 		if (controller != null)
 		{
 			Destroy(controller.gameObject);
 		}
 	}
+
+	public int GetScore() => Score;
 }

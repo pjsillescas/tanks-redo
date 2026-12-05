@@ -9,21 +9,16 @@ public class GameManager : MonoBehaviour
 	public static event EventHandler<string> OnNotificationSent;
 	public static event EventHandler<int> OnScoreChanged;
 
-	private static int score = 0; // Current Score
-	private static float levelTime; // Time remaining to complete the game at the beginning of the current level (for restarts)
-
+	[SerializeField]
+	private GameData data;
 	[SerializeField]
 	private GameOverMenu GameOverMenu; // Game over menu UI object
 	[SerializeField]
-	private bool ResetScore; // Reset score at the beginning of the scene?
-
-	[SerializeField]
-	private int MaxTime = 1500; // Total time needed to finish the game
-	[SerializeField]
 	private Text TextTimer; // Text UI with the time remaining in real time
 
-	private float currentTime; // current time remaining
-	private bool canCount = true; // true if the time countdown is enabled
+	private int score;
+	private float currentTime;
+	private bool canCount = true;
 
 	private AudioSource audio;
 
@@ -32,21 +27,29 @@ public class GameManager : MonoBehaviour
 	{
 		audio = GetComponent<AudioSource>();
 		HideGameOverMenu();
-		
-		if (ResetScore)
-		{
-			score = 0;
-			levelTime = MaxTime;
-			currentTime = MaxTime;
-		}
-		else
-		{
-			currentTime = levelTime;
-		}
+
+		score = data.GetScore();
+		currentTime = data.GetRemainingTime();
 
 		AddScore(0);
+
+		TankController.OnTankDestroyed += OnTankDestroyed;
 	}
 
+	private void OnDestroy()
+	{
+		TankController.OnTankDestroyed -= OnTankDestroyed;
+	}
+
+	private void OnTankDestroyed(object sender, TankController tank)
+	{
+		AddScore(tank.GetScore());
+
+		if (tank.CompareTag("Player"))
+		{
+			ShowGameOverMenu();
+		}
+	}
 
 	public void OpenKey(Key key)
 	{
@@ -66,7 +69,9 @@ public class GameManager : MonoBehaviour
 	public void Travel(string newScene)
 	{
 		canCount = false;
-		levelTime = currentTime;
+
+		data.SetScore(score);
+		data.SetRemainingTime(currentTime);
 
 		SceneManager.LoadScene(newScene);
 	}
@@ -78,7 +83,7 @@ public class GameManager : MonoBehaviour
 		OnScoreChanged?.Invoke(this, score);
 	}
 
-	public void ShowGameOverMenu()
+	private void ShowGameOverMenu()
 	{
 		if (GameOverMenu != null)
 		{

@@ -3,30 +3,37 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public void StartButtonClick()
-    {
-        SceneManager.LoadScene("Mission1Scene");
-    }
+	private const int MAX_GAME_TIME = 1500;
+	
+	[SerializeField]
+	private GameData data;
 
-    public void CreditsButtonClick()
-    {
-        SceneManager.LoadScene("CreditsScene");
-    }
+	public void StartButtonClick()
+	{
+		data.SetRemainingTime(MAX_GAME_TIME);
+		data.SetScore(0);
+		SceneManager.LoadScene("Mission1Scene");
+	}
 
-    public void QuitButtonClick()
-    {
-        Application.Quit();
-    }
+	public void CreditsButtonClick()
+	{
+		SceneManager.LoadScene("CreditsScene");
+	}
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+	public void QuitButtonClick()
+	{
+		Application.Quit();
+	}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	// Start is called before the first frame update
+	void Start()
+	{
+
+	}
+
+	// Update is called once per frame
+	void Update()
+	{
+
+	}
 }
