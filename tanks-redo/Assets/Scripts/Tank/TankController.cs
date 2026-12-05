@@ -1,146 +1,143 @@
 using UnityEngine;
+[RequireComponent(typeof(Animator))]
 
+[RequireComponent(typeof(HealthController))]
+[RequireComponent(typeof(AudioSource))]
 public class TankController : MonoBehaviour
 {
-    public GameObject Camera; // Game Camera
-    public GameObject Projectile; // Missile prefab
-    public GameObject Special; // Special missile prefab
-    public Transform ShootingPoint; // Spawn point for missiles
-    public MovementController movementControllerPrefab; // input controller (player, AI)
-    public float Speed = 5; // Movement speed
-    public int Score = 100; // Score added when the tank is defeated
-    public float MissileSpeed = 20;
-    public float SpecialSpeed = 12;
+	[SerializeField]
+	private GameObject Camera; // Game Camera
+	[SerializeField]
+	private GameObject Projectile; // Missile prefab
+	[SerializeField]
+	private GameObject Special; // Special missile prefab
+	[SerializeField]
+	private Transform ShootingPoint; // Spawn point for missiles
+	[SerializeField]
+	private MovementController movementControllerPrefab; // input controller (player, AI)
+	[SerializeField]
+	private float Speed = 5; // Movement speed
+	[SerializeField]
+	private int Score = 100; // Score added when the tank is defeated
+	[SerializeField]
+	private float MissileSpeed = 20;
+	[SerializeField]
+	private float SpecialSpeed = 12;
 
-    private MovementController controller; // Input controller instance
-    private float horizontal = 0; // Horizontal movement impulse, positive to the right, negative for the left
-    private float vertical = 0; // Vertical movement impulse, positive to go up, negative to go down
-    private bool shoot = false; // Shoot regular missile?
-    private bool shootSpecial = false; // Shoot special missile?
-    private int numSpecials = 0; // Number of special missiles
-    private GameManager gameManager;
-    private Animator animator;
-    private HealthController healthController;
+	private MovementController controller; // Input controller instance
+	private int numSpecials = 0; // Number of special missiles
+	private GameManager gameManager;
+	private Animator animator;
+	private HealthController healthController;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        gameManager = FindAnyObjectByType<GameManager>();
+	// Start is called before the first frame update
+	void Start()
+	{
+		gameManager = FindAnyObjectByType<GameManager>();
 
-        if (movementControllerPrefab != null)
-        {
-            controller = Instantiate(movementControllerPrefab).GetComponent<MovementController>();
+		if (movementControllerPrefab != null)
+		{
+			controller = Instantiate(movementControllerPrefab).GetComponent<MovementController>();
+			if (controller != null)
+			{
+				controller.SetTank(this);
+			}
+		}
 
-            gameManager.RegisterController(controller);
-        }
-
-        animator = GetComponent<Animator>();
-        updateAnimation();
-    }
+		animator = GetComponent<Animator>();
+		UpdateAnimation();
+	}
 
 	private void Awake()
 	{
-        healthController = GetComponent<HealthController>();
+		healthController = GetComponent<HealthController>();
 	}
 
-	private void updateAnimation()
-    {
-        animator.SetInteger("NumSpecials", numSpecials);
-    }
-    
-    public void UpdateInputs(float horizontal, float vertical, bool shoot, bool shootSpecial)
-    {
-        this.horizontal = horizontal;
-        this.vertical = vertical;
-        this.shoot = shoot;
-        this.shootSpecial = shootSpecial;
-    }
+	private void UpdateAnimation()
+	{
+		animator.SetInteger("NumSpecials", numSpecials);
+	}
 
-    public void AddSpecial(int specialsToAdd)
-    {
-        numSpecials += specialsToAdd;
-        updateAnimation();
-        gameManager.AddSpecials(specialsToAdd);
-    }
+	public void UpdateInputs(float horizontal, float vertical, bool shoot, bool shootSpecial)
+	{
+		if (healthController.GetHealth() > 0)
+		{
+			Vector3 pos = this.transform.position;
+			pos.x += horizontal * Speed * Time.deltaTime;
+			pos.y += vertical * Speed * Time.deltaTime;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (healthController.GetHealth() > 0)
-        {
-            if (controller != null)
-            {
-                controller.UpdateMovement(this);
-            }
+			this.transform.position = pos;
+			if (Camera != null)
+			{
+				Camera.transform.position = new Vector3(pos.x, pos.y, Camera.transform.position.z);
+			}
 
-            Vector3 pos = this.transform.position;
-            pos.x += horizontal * Speed * Time.deltaTime;
-            pos.y += vertical * Speed * Time.deltaTime;
+			UpdateRotation(horizontal, vertical);
 
-            this.transform.position = pos;
-            if (Camera != null)
-            {
-                Camera.transform.position = new Vector3(pos.x, pos.y, Camera.transform.position.z);
-            }
+			if (shoot)
+			{
+				// Shoot missile
+				GetComponent<AudioSource>().Play();
+				var rotation = this.transform.rotation;
+				GameObject missile = Instantiate(Projectile, ShootingPoint.position, rotation * Quaternion.Euler(180f, 0, 0));
+				Rigidbody2D rb = missile.GetComponent<Rigidbody2D>();
+				rb.linearVelocity = MissileSpeed * this.transform.up;
+			}
 
-            updateRotation();
+			if (shootSpecial)
+			{
+				if (numSpecials > 0)
+				{
+					// Shoot special missile if owning any
+					GetComponent<AudioSource>().Play();
+					GameObject missileSpecial = Instantiate(Special, ShootingPoint.position, this.transform.rotation * Quaternion.Euler(180f, 0, 0));
+					Rigidbody2D rb = missileSpecial.GetComponent<Rigidbody2D>();
+					rb.linearVelocity = SpecialSpeed * this.transform.up;
+					numSpecials--;
+					UpdateAnimation();
+				}
+			}
+		}
+	}
 
-            if (shoot)
-            {
-                // Shoot missile
-                GetComponent<AudioSource>().Play();
-                GameObject missile = Instantiate(Projectile, ShootingPoint.position, this.transform.rotation);
-                Rigidbody2D rb = missile.GetComponent<Rigidbody2D>();
-                rb.linearVelocity = MissileSpeed * -this.transform.up;
-            }
+	public void AddSpecial(int specialsToAdd)
+	{
+		numSpecials += specialsToAdd;
+		UpdateAnimation();
+		gameManager.AddSpecials(specialsToAdd);
+	}
 
-            if (shootSpecial)
-            {
-                if (numSpecials > 0)
-                {
-                    // Shoot special missile if owning any
-                    GetComponent<AudioSource>().Play();
-                    GameObject missileSpecial = Instantiate(Special, ShootingPoint.position, this.transform.rotation);
-                    Rigidbody2D rb = missileSpecial.GetComponent<Rigidbody2D>();
-                    rb.linearVelocity = SpecialSpeed * -this.transform.up;
-                    numSpecials--;
-                    updateAnimation();
-                }
-            }
-        }
-    }
+	private void UpdateRotation(float horizontal, float vertical)
+	{
+		// make the sprite look to the movement direction
+		float hrotation = (horizontal == 0) ? 0 : - Mathf.Sign(horizontal);
+		float vrotation = (vertical == 0) ? 0 : Mathf.Sign(vertical);
 
-    private void updateRotation()
-    {
-        // make the sprite look to the movement direction
-        float hrotation = (horizontal == 0) ? 0 : Mathf.Sign(horizontal);
-        float vrotation = (vertical == 0) ? 0 : -Mathf.Sign(vertical);
+		// (hrotation,vrotation) is the movement direction
+		if (hrotation != 0 || vrotation != 0)
+		{
+			Vector3 orientation = (new Vector3(hrotation, vrotation, 0)).normalized;
+			float angle = (orientation.magnitude > 0) ? Mathf.Atan2(orientation.x, orientation.y) * Mathf.Rad2Deg : 0;
 
-        // (hrotation,vrotation) is the movement direction
-        if (hrotation != 0 || vrotation != 0)
-        {
-            Vector3 orientation = (new Vector3(hrotation,vrotation,0)).normalized;
-            float angle = (orientation.magnitude > 0) ? Mathf.Atan2(orientation.x, orientation.y) * Mathf.Rad2Deg : 0;
+			this.transform.rotation = Quaternion.Euler(0, 0, angle); // Rotate to face the movement direction
+		}
+	}
 
-            this.transform.rotation = Quaternion.Euler(0, 0, angle); // Rotate to face the movement direction
-        }
-    }
+	private void OnDestroy()
+	{
+		if (gameManager != null)
+		{
+			gameManager.AddScore(Score);
 
-    private void OnDestroy()
-    {
-        if (gameManager != null)
-        {
-            gameManager.AddScore(Score);
+			if (gameObject.tag == "Player")
+			{
+				gameManager.ShowGameOverMenu();
+			}
+		}
 
-            if (gameObject.tag == "Player")
-            {
-                gameManager.ShowGameOverMenu();
-            }
-        }
-
-        if (controller != null)
-        {
-            Destroy(controller.gameObject);
-        }
-    }
+		if (controller != null)
+		{
+			Destroy(controller.gameObject);
+		}
+	}
 }

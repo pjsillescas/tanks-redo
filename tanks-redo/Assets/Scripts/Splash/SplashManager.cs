@@ -4,27 +4,21 @@ using UnityEngine.SceneManagement;
 
 public class SplashManager : MonoBehaviour
 {
-    [SerializeField]
-    private int SecondsToShow = 5;
+	[SerializeField]
+	private int SecondsToShow = 5;
 	[SerializeField]
 	private string NextScene = "MainMenuScene";
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        StartCoroutine(DoSplash());
-    }
-
-    private IEnumerator DoSplash()
+	// Start is called before the first frame update
+	void Start()
 	{
-        yield return new WaitForSeconds(SecondsToShow);
-
-        SceneManager.LoadScene(NextScene);
+		StartCoroutine(DoSplash());
 	}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	private IEnumerator DoSplash()
+	{
+		yield return new WaitForSeconds(SecondsToShow);
+
+		SceneManager.LoadScene(NextScene);
+	}
 }

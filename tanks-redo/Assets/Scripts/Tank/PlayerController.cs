@@ -1,16 +1,13 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class PlayerController : MovementController
 {
     InputActions inputActions;
-
-    private bool isInputEnabled;
+	TankController tank;
 
 	private void Awake()
 	{
+		tank = null;
         inputActions = new InputActions();
 	}
 
@@ -24,38 +21,17 @@ public class PlayerController : MovementController
 		inputActions.Disable();
 	}
 
+	public override void SetTank(TankController tank)
+	{
+		this.tank = tank;
+	}
 
-	// Start is called before the first frame update
-	void Start()
+    public override void UpdateMovement()
     {
-        isInputEnabled = true;
-    }
-
-    public void DisableInput()
-    {
-        isInputEnabled = false;
-    }
-
-    public void EnableInput()
-    {
-        isInputEnabled = true;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    public override void UpdateMovement(TankController tank)
-    {
-        /*
-        float horizontal = (isInputEnabled) ? Input.GetAxis("Horizontal") : 0f;
-        float vertical = (isInputEnabled) ? Input.GetAxis("Vertical") : 0f;
-        bool shoot = (isInputEnabled) ? Input.GetButtonDown("Shoot") : false;
-        bool shootSpecial = (isInputEnabled) ? Input.GetButtonDown("ShootSpecial") : false;
-        tank.UpdateInputs(horizontal, vertical, shoot, shootSpecial);
-        */
+		if (tank == null)
+		{
+			return;
+		}
 
         var moveVector = inputActions.Player.Move.ReadValue<Vector2>();
         var horizontal = moveVector.x;
@@ -65,4 +41,8 @@ public class PlayerController : MovementController
 		tank.UpdateInputs(horizontal, vertical, shoot, specialAttack);
 	}
 
+	private void Update()
+	{
+		UpdateMovement();
+	}
 }

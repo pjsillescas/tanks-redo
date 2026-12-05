@@ -1,18 +1,24 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameOverMenu : MonoBehaviour
 {
-    public void backToMenu()
+    [SerializeField]
+    private Button BackToMenuButton;
+	[SerializeField]
+	private Button RestartButton;
+
+	public void BackToMenu()
     {
         Debug.Log("Back to menu");
-        SceneManager.LoadScene("MainMenuScene");
+        SceneManager.LoadScene("MainMenuScene", LoadSceneMode.Single);
     }
 
-    public void restart()
+    public void Restart()
     {
         Debug.Log("restart");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
     }
 
     public void SetEnabled(bool isEnabled)
@@ -23,15 +29,12 @@ public class GameOverMenu : MonoBehaviour
         }
     }
 
-    // Start is called before the first frame update
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+        BackToMenuButton.onClick.RemoveAllListeners();
+        BackToMenuButton.onClick.AddListener(BackToMenu);
+		
+        RestartButton.onClick.RemoveAllListeners();
+		RestartButton.onClick.AddListener(Restart);
+	}
 }
