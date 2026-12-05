@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour
 {
 	public static event EventHandler<string> OnNotificationSent;
@@ -24,9 +25,14 @@ public class GameManager : MonoBehaviour
 	private float currentTime; // current time remaining
 	private bool canCount = true; // true if the time countdown is enabled
 
+	private AudioSource audio;
+
 	// Start is called before the first frame update
 	void Start()
 	{
+		audio = GetComponent<AudioSource>();
+		HideGameOverMenu();
+		
 		if (ResetScore)
 		{
 			score = 0;
@@ -41,10 +47,6 @@ public class GameManager : MonoBehaviour
 		AddScore(0);
 	}
 
-	private void Awake()
-	{
-		HideGameOverMenu();
-	}
 
 	public void OpenKey(Key key)
 	{
@@ -86,7 +88,7 @@ public class GameManager : MonoBehaviour
 
 		// Disable time counting and player input 
 		canCount = false;
-		GetComponent<AudioSource>().Stop();
+		audio.Stop();
 	}
 
 	public void HideGameOverMenu()
@@ -96,8 +98,8 @@ public class GameManager : MonoBehaviour
 			GameOverMenu.SetEnabled(false);
 			GameOverMenu.GetComponent<AudioSource>().Stop();
 		}
-		
-		GetComponent<AudioSource>().Play();
+
+		audio.Play();
 	}
 
 	// Update is called once per frame
