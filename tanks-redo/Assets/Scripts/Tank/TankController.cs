@@ -9,8 +9,6 @@ public class TankController : MonoBehaviour
 	public static event EventHandler<TankController> OnTankDestroyed;
 
 	[SerializeField]
-	private GameObject Camera; // Game Camera
-	[SerializeField]
 	private GameObject Projectile; // Missile prefab
 	[SerializeField]
 	private GameObject Special; // Special missile prefab
@@ -74,10 +72,6 @@ public class TankController : MonoBehaviour
 			pos.y += vertical * Speed * Time.deltaTime;
 
 			this.transform.position = pos;
-			if (Camera != null)
-			{
-				Camera.transform.position = new Vector3(pos.x, pos.y, Camera.transform.position.z);
-			}
 
 			UpdateRotation(horizontal, vertical);
 
