@@ -1,0 +1,665 @@
+fileFormatVersion: 2
+guid: 63b2098c9a443a042852d61bb4e91a55
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2049617821457293501
+    second: enemigo-fill-transparent_0
+  - first:
+      213: -758535178497011437
+    second: enemigo-fill-transparent_1
+  - first:
+      213: 1281218189550877452
+    second: enemigo-fill-transparent_2
+  - first:
+      213: -8561285795056893418
+    second: enemigo-fill-transparent_3
+  - first:
+      213: 1705180648342955948
+    second: enemigo-fill-transparent_4
+  - first:
+      213: -1009546485151331517
+    second: enemigo-fill-transparent_5
+  - first:
+      213: 9062116222128199351
+    second: enemigo-fill-transparent_6
+  - first:
+      213: 7320614776054734140
+    second: enemigo-fill-transparent_7
+  - first:
+      213: 5412595376352849783
+    second: enemigo-fill-transparent_8
+  - first:
+      213: -3395590945670901251
+    second: enemigo-fill-transparent_9
+  - first:
+      213: 603605145588109854
+    second: enemigo-fill-transparent_10
+  - first:
+      213: 9013211973019227090
+    second: enemigo-fill-transparent_11
+  - first:
+      213: -8577371032263622074
+    second: enemigo-fill-transparent_12
+  - first:
+      213: 8693838931496106994
+    second: enemigo-fill-transparent_13
+  - first:
+      213: -4743909284484829001
+    second: enemigo-fill-transparent_14
+  - first:
+      213: 4065558489826834313
+    second: enemigo-fill-transparent_15
+  - first:
+      213: -2186416685710439689
+    second: enemigo-fill-transparent_16
+  - first:
+      213: -2642088017061896665
+    second: enemigo-fill-transparent_17
+  - first:
+      213: -3150142494396427696
+    second: enemigo-fill-transparent_18
+  - first:
+      213: -8451384630715709934
+    second: enemigo-fill-transparent_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 178
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0a54d9c84b17c10800000000000000
+      internalID: 2049617821457293501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 40
+        width: 47
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3115c0826442975f0800000000000000
+      internalID: -758535178497011437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_2
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 35
+        width: 40
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0bf2fbb72dc7c110800000000000000
+      internalID: 1281218189550877452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 169
+        width: 46
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6124905dde3303980800000000000000
+      internalID: -8561285795056893418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_4
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 200
+        width: 28
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca72a56e3c40aa710800000000000000
+      internalID: 1705180648342955948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 35
+        width: 40
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b8f4012de5df1f0800000000000000
+      internalID: -1009546485151331517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_6
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 40
+        width: 47
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6914dd0ba13cd70800000000000000
+      internalID: 9062116222128199351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_7
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 178
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dd7304a5c089560800000000000000
+      internalID: 7320614776054734140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 73
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fee6051d66d1b40800000000000000
+      internalID: 5412595376352849783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_9
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 86
+        width: 9
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1d0c8860070e0d0800000000000000
+      internalID: -3395590945670901251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_10
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 46
+        width: 106
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12906f8eaf606800800000000000000
+      internalID: 603605145588109854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_11
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 146
+        width: 94
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3db11198c551d70800000000000000
+      internalID: 9013211973019227090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_12
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 85
+        width: 60
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6428333bd7e07f880800000000000000
+      internalID: -8577371032263622074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_13
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 86
+        width: 9
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb794e3278b6a870800000000000000
+      internalID: 8693838931496106994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_14
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 73
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0ba9bd3af3a2eb0800000000000000
+      internalID: -4743909284484829001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_15
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 38
+        width: 14
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987b3bff7e3cb6830800000000000000
+      internalID: 4065558489826834313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_16
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 4
+        width: 53
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa0e35cb9948a1e0800000000000000
+      internalID: -2186416685710439689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_17
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 20
+        width: 92
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e95b562fa655bd0800000000000000
+      internalID: -2642088017061896665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_18
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 4
+        width: 53
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05253ad67127844d0800000000000000
+      internalID: -3150142494396427696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemigo-fill-transparent_19
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 38
+        width: 14
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2168ef9a476a6ba80800000000000000
+      internalID: -8451384630715709934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enemigo-fill-transparent_0: 2049617821457293501
+      enemigo-fill-transparent_1: -758535178497011437
+      enemigo-fill-transparent_10: 603605145588109854
+      enemigo-fill-transparent_11: 9013211973019227090
+      enemigo-fill-transparent_12: -8577371032263622074
+      enemigo-fill-transparent_13: 8693838931496106994
+      enemigo-fill-transparent_14: -4743909284484829001
+      enemigo-fill-transparent_15: 4065558489826834313
+      enemigo-fill-transparent_16: -2186416685710439689
+      enemigo-fill-transparent_17: -2642088017061896665
+      enemigo-fill-transparent_18: -3150142494396427696
+      enemigo-fill-transparent_19: -8451384630715709934
+      enemigo-fill-transparent_2: 1281218189550877452
+      enemigo-fill-transparent_3: -8561285795056893418
+      enemigo-fill-transparent_4: 1705180648342955948
+      enemigo-fill-transparent_5: -1009546485151331517
+      enemigo-fill-transparent_6: 9062116222128199351
+      enemigo-fill-transparent_7: 7320614776054734140
+      enemigo-fill-transparent_8: 5412595376352849783
+      enemigo-fill-transparent_9: -3395590945670901251
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
