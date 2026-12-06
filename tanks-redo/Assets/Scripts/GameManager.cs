@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour
@@ -12,42 +11,48 @@ public class GameManager : MonoBehaviour
 	[SerializeField]
 	private GameData data;
 	[SerializeField]
-	private GameOverMenu GameOverMenu; // Game over menu UI object
-	[SerializeField]
-	private Text TextTimer; // Text UI with the time remaining in real time
+	private GameOverMenu GameOverMenu;
 
 	private int score;
-	private float currentTime;
-	private bool canCount = true;
-
+	private TimerWidget timer;
 	private AudioSource audio;
 
 	// Start is called before the first frame update
 	void Start()
 	{
 		audio = GetComponent<AudioSource>();
-		HideGameOverMenu();
+		StartGame();
 
 		score = data.GetScore();
-		currentTime = data.GetRemainingTime();
-
 		AddScore(0);
 
+		timer = FindAnyObjectByType<TimerWidget>();
+		timer.SetTime(data.GetRemainingTime());
+
 		TankController.OnTankDestroyed += OnTankDestroyed;
+		TimerWidget.OnTimeout += OnTimeout;
 	}
 
 	private void OnDestroy()
 	{
 		TankController.OnTankDestroyed -= OnTankDestroyed;
+		TimerWidget.OnTimeout -= OnTimeout;
+	}
+
+	private void OnTimeout(object sender, EventArgs e)
+	{
+		FinishGame();
 	}
 
 	private void OnTankDestroyed(object sender, TankController tank)
 	{
-		AddScore(tank.GetScore());
-
 		if (tank.CompareTag("Player"))
 		{
-			ShowGameOverMenu();
+			FinishGame();
+		}
+		else
+		{
+			AddScore(tank.GetScore());
 		}
 	}
 
@@ -68,10 +73,8 @@ public class GameManager : MonoBehaviour
 
 	public void Travel(string newScene)
 	{
-		canCount = false;
-
 		data.SetScore(score);
-		data.SetRemainingTime(currentTime);
+		data.SetRemainingTime(timer.GetTime());
 
 		SceneManager.LoadScene(newScene);
 	}
@@ -83,48 +86,23 @@ public class GameManager : MonoBehaviour
 		OnScoreChanged?.Invoke(this, score);
 	}
 
-	private void ShowGameOverMenu()
+	private void FinishGame()
 	{
 		if (GameOverMenu != null)
 		{
 			GameOverMenu.SetEnabled(true);
-			GameOverMenu.GetComponent<AudioSource>().Play();
 		}
 
-		// Disable time counting and player input 
-		canCount = false;
 		audio.Stop();
 	}
 
-	public void HideGameOverMenu()
+	private void StartGame()
 	{
 		if (GameOverMenu != null)
 		{
 			GameOverMenu.SetEnabled(false);
-			GameOverMenu.GetComponent<AudioSource>().Stop();
 		}
 
 		audio.Play();
-	}
-
-	// Update is called once per frame
-	void Update()
-	{
-		if (currentTime <= 0 || !canCount)
-		{
-			return;
-		}
-
-		currentTime -= Time.deltaTime;
-
-		if (TextTimer != null)
-		{
-			TextTimer.text = Mathf.Ceil(currentTime).ToString();
-		}
-
-		if (currentTime <= 0)
-		{
-			ShowGameOverMenu();
-		}
 	}
 }
