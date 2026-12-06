@@ -6,6 +6,8 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class TankController : MonoBehaviour
 {
+	private const int MAX_SPECIALS = 2;
+
 	public static event EventHandler<TankController> OnTankDestroyed;
 
 	[SerializeField]
@@ -95,6 +97,11 @@ public class TankController : MonoBehaviour
 				UpdateAnimation();
 			}
 		}
+	}
+
+	public bool CanAddSpecial()
+	{
+		return numSpecials < MAX_SPECIALS;
 	}
 
 	public void AddSpecial(int specialsToAdd)
