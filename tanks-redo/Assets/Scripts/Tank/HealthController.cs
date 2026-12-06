@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,15 +44,19 @@ public class HealthController : MonoBehaviour
         if (health <= 0)
         {
             animator.SetBool("Exploding", true);
-            StartCoroutine(explosionCooldown()); // Play explosion animation and destroy itself
+            StartCoroutine(ExplosionCooldown()); // Play explosion animation and destroy itself
         }
     }
 
-    IEnumerator explosionCooldown()
+    IEnumerator ExplosionCooldown()
 	{
+        var collider = GetComponent<BoxCollider2D>();
+        collider.isTrigger = true;
+
         ExplosionAudio.Play();
 
         yield return new WaitForSeconds(0.8f);
+        collider.isTrigger = false;
         Destroy(this.gameObject);
     }
 
