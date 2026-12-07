@@ -1,5 +1,9 @@
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(AudioSource))]
@@ -56,9 +60,24 @@ public class GameManager : MonoBehaviour
 		}
 	}
 
-	public void OpenKey(Key key)
+	private List<Key> keychain = new();
+
+	public void AddKey(Key key)
 	{
-		AddNotification("Open doors with " + key.GetName());
+		if (!keychain.Contains(key))
+		{
+			keychain.Add(key);
+		}
+	}
+
+	public void OpenDoorIfPossible(Door door)
+	{
+		var key = keychain.FirstOrDefault(key => key.GetDoors().Contains(door));
+		if (key != null)
+		{
+			door.Open();
+			AddNotification("Door open using key " + key.GetName());
+		}
 	}
 
 	public void AddSpecials(int newSpecials)

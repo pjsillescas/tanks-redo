@@ -22,7 +22,7 @@ public class Door : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-		SetStatus(Status.Closed);
+		Close();
 	}
 
 	public void SetStatus(Status status)
@@ -39,9 +39,21 @@ public class Door : MonoBehaviour
 		Extreme2.sprite = (isClosed) ? ClosedSprite : OpenSprite;
 	}
 
-	// Update is called once per frame
-	void Update()
+	public void Open()
 	{
+		SetStatus(Status.Open);
+	}
 
+	public void Close()
+	{
+		SetStatus(Status.Closed);
+	}
+
+	private void OnTriggerEnter2D(Collider2D collision)
+	{
+		if (collision.CompareTag("Player") && DoorStatus == Status.Closed)
+		{
+			FindAnyObjectByType<GameManager>().OpenDoorIfPossible(this);
+		}
 	}
 }
